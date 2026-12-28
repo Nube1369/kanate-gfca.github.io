@@ -1,1027 +1,665 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="th">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>คู่มือการติดตั้งและตั้งค่า FortiClient VPN (iOS) | GFCA IT</title>
-  <link rel="icon" href="../assets/images/IT_Logo.png" type="image/png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/bootstrap-icons.min.css" />
-
-  <style>
-    :root {
-      --bg-base: #090d16;
-      --bg-surface: #111827;
-      --bg-elevated: #1e293b;
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --border-accent: rgba(16, 185, 129, 0.45);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-body: #cbd5e1;
-      --accent-emerald: #10b981;
-      --accent-emerald-hover: #059669;
-      --accent-cyan: #06b6d4;
-      --accent-sky: #38bdf8;
-      --accent-amber: #f59e0b;
-      --font-display: 'Chakra Petch', 'Sarabun', sans-serif;
-      --font-body: 'Sarabun', sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% 14%, rgba(16, 185, 129, 0.12), transparent 38%),
-        radial-gradient(circle at 88% 10%, rgba(6, 182, 212, 0.11), transparent 36%),
-        linear-gradient(180deg, #090d16 0%, #0d1322 100%);
-      color: var(--text-primary);
-      min-height: 100vh;
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-
-    /* Topbar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(17, 24, 39, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 0.75rem 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
-
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      object-fit: contain;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 3px;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .brand-title {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-action {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.5rem 0.95rem;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      background: rgba(30, 41, 59, 0.75);
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-
-    .btn-action:hover {
-      background: rgba(51, 65, 85, 0.9);
-      border-color: rgba(148, 163, 184, 0.35);
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-emerald), #0d9488);
-      border-color: rgba(16, 185, 129, 0.5);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, var(--accent-emerald-hover), #0f766e);
-      border-color: rgba(16, 185, 129, 0.75);
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 1.75rem 1.25rem 3.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(17, 37, 64, 0.92) 55%, rgba(6, 78, 99, 0.85) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 18px;
-      padding: 1.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font-display);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #67e8f9;
-      background: rgba(6, 182, 212, 0.14);
-      border: 1px solid rgba(6, 182, 212, 0.32);
-      padding: 0.22rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 0.65rem;
-    }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(1.4rem, 3vw, 1.9rem);
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 0.45rem;
-    }
-
-    .hero p {
-      color: #cbd5e1;
-      font-size: 0.98rem;
-    }
-
-    .hero-icon {
-      width: 64px;
-      height: 64px;
-      flex-shrink: 0;
-      border-radius: 16px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #38bdf8;
-      font-size: 1.9rem;
-    }
-
-    /* Quick Config Summary */
-    .config-card {
-      background: rgba(17, 24, 39, 0.85);
-      border: 1px solid var(--border-accent);
-      border-radius: 16px;
-      padding: 1.25rem 1.4rem;
-    }
-
-    .section-kicker {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #34d399;
-      margin-bottom: 0.9rem;
-    }
-
-    .config-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.75rem;
-    }
-
-    .config-item {
-      background: rgba(30, 41, 59, 0.65);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 0.75rem 0.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-    }
-
-    .config-label {
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .config-value {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      word-break: break-all;
-    }
-
-    .btn-copy {
-      flex-shrink: 0;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #34d399;
-      border-radius: 8px;
-      padding: 0.35rem 0.6rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      transition: all 0.18s ease;
-    }
-
-    .btn-copy:hover {
-      background: rgba(16, 185, 129, 0.26);
-    }
-
-    .btn-copy.copied {
-      background: var(--accent-emerald);
-      color: #ffffff;
-      border-color: var(--accent-emerald);
-    }
-
-    /* Step Cards */
-    .step-card {
-      background: rgba(17, 24, 39, 0.82);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 1.5rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-    }
-
-    .step-card.with-image {
-      display: grid;
-      grid-template-columns: 1fr 240px;
-      gap: 1.75rem;
-      align-items: center;
-    }
-
-    .step-header {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .step-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #0284c7, #06b6d4);
-      color: #ffffff;
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .step-num.success {
-      background: linear-gradient(135deg, #10b981, #059669);
-    }
-
-    .step-title {
-      font-family: var(--font-display);
-      font-size: 1.18rem;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .step-desc {
-      color: var(--text-body);
-      font-size: 0.96rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .step-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
-    .step-list li {
-      position: relative;
-      padding-left: 1.25rem;
-      color: var(--text-body);
-      font-size: 0.95rem;
-    }
-
-    .step-list li::before {
-      content: "▸";
-      color: var(--accent-sky);
-      position: absolute;
-      left: 0;
-      top: 0;
-      font-weight: 700;
-    }
-
-    .pill {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
-      border-radius: 6px;
-      padding: 0.05rem 0.5rem;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .pill.green {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: rgba(16, 185, 129, 0.4);
-      color: #6ee7b7;
-    }
-
-    .pill.neutral {
-      background: rgba(148, 163, 184, 0.14);
-      border-color: rgba(148, 163, 184, 0.3);
-      color: #e2e8f0;
-    }
-
-    /* App Store Box */
-    .store-box {
-      background: rgba(30, 41, 59, 0.65);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 1rem 1.15rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin: 0.75rem 0;
-    }
-
-    .store-box-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .store-box-sub {
-      color: var(--text-body);
-      font-size: 0.9rem;
-    }
-
-    .note-box {
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.32);
-      border-radius: 10px;
-      padding: 0.75rem 1rem;
-      color: #fde68a;
-      font-size: 0.9rem;
-      margin-top: 0.75rem;
-    }
-
-    /* Parameter Table */
-    .param-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 0.75rem 0;
-      font-size: 0.92rem;
-      overflow: hidden;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .param-table th {
-      background: rgba(30, 41, 59, 0.9);
-      color: #94a3b8;
-      text-align: left;
-      padding: 0.55rem 0.75rem;
-      font-weight: 700;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .param-table td {
-      padding: 0.55rem 0.75rem;
-      border-bottom: 1px solid var(--border-subtle);
-      color: var(--text-body);
-      vertical-align: top;
-    }
-
-    .param-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .param-table td:first-child {
-      font-weight: 700;
-      color: var(--text-primary);
-      white-space: nowrap;
-      width: 38%;
-    }
-
-    .code-inline {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      padding: 0.1rem 0.45rem;
-      border-radius: 5px;
-      color: #67e8f9;
-      font-size: 0.86rem;
-    }
-
-    /* Phone Screenshot Frame */
-    .phone-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .phone-frame {
-      background: #0f172a;
-      border: 1.5px solid rgba(148, 163, 184, 0.3);
-      border-radius: 22px;
-      padding: 7px;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
-      cursor: zoom-in;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .phone-frame:hover {
-      transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.6);
-    }
-
-    .phone-frame img {
-      display: block;
-      width: 100%;
-      max-width: 215px;
-      height: auto;
-      border-radius: 15px;
-    }
-
-    .img-caption {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      text-align: center;
-    }
-
-    /* Bottom Info Grid */
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-
-    .info-card {
-      background: rgba(17, 24, 39, 0.82);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 1.25rem 1.4rem;
-    }
-
-    .info-card.success-card {
-      border-color: rgba(16, 185, 129, 0.35);
-      background: rgba(6, 78, 59, 0.18);
-    }
-
-    .info-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      margin-bottom: 0.65rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .info-card.success-card h3 {
-      color: #34d399;
-    }
-
-    .info-card ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .info-card li {
-      position: relative;
-      padding-left: 1rem;
-      color: var(--text-body);
-      font-size: 0.92rem;
-    }
-
-    .info-card li::before {
-      content: "•";
-      color: var(--accent-sky);
-      position: absolute;
-      left: 0;
-      font-weight: 700;
-    }
-
-    .info-card.success-card li::before {
-      color: var(--accent-emerald);
-    }
-
-    /* Lightbox Dialog */
-    dialog.lightbox {
-      margin: auto;
-      padding: 0;
-      border: none;
-      background: transparent;
-      max-width: min(92vw, 440px);
-      max-height: 92vh;
-      overflow: visible;
-    }
-
-    dialog.lightbox::backdrop {
-      background: rgba(2, 6, 23, 0.85);
-      backdrop-filter: blur(6px);
-    }
-
-    .lightbox-inner {
-      position: relative;
-      background: #0f172a;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 20px;
-      padding: 10px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-    }
-
-    .lightbox-inner img {
-      display: block;
-      max-height: 82vh;
-      width: auto;
-      max-width: 100%;
-      border-radius: 14px;
-      margin: 0 auto;
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: -14px;
-      right: -14px;
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      background: #1e293b;
-      color: #ffffff;
-      font-size: 1.1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .lightbox-caption {
-      text-align: center;
-      color: #cbd5e1;
-      font-size: 0.86rem;
-      margin-top: 8px;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      padding: 1.5rem 1rem 2.5rem;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .hero {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .hero-icon {
-        display: none;
-      }
-
-      .step-card.with-image {
-        grid-template-columns: 1fr;
-      }
-
-      .phone-frame img {
-        max-width: 240px;
-      }
-
-      .info-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .param-table td:first-child {
-        white-space: normal;
-      }
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <a href="../Index.html" class="brand">
-      <img src="../assets/images/IT_Logo.png" alt="GFCA IT Logo" class="brand-logo" onerror="this.style.display='none'" />
-      <div>
-        <div class="brand-title">FortiClient VPN Setup (iOS)</div>
-        <div class="brand-sub">GFCA IT Support Guide</div>
-      </div>
-    </a>
-    <div class="topbar-actions">
-      <a href="Setup_FortiClient_VPN_iOS.pdf" target="_blank" rel="noopener" class="btn-action">
-        <i class="bi bi-file-earmark-pdf"></i>
-        <span>เปิดดู PDF</span>
-      </a>
-      <a href="Setup_FortiClient_VPN_iOS.pdf" download="Setup_FortiClient_VPN_iOS.pdf" class="btn-action btn-primary">
-        <i class="bi bi-download"></i>
-        <span>ดาวน์โหลด PDF</span>
-      </a>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <div>
-        <div class="hero-badge"><i class="bi bi-apple"></i> Setup Guide • iOS VPN</div>
-        <h1>คู่มือการติดตั้งและตั้งค่า FortiClient VPN</h1>
-        <p>สำหรับ iPhone / iPad (iOS) — ตั้งแต่การดาวน์โหลดแอปพลิเคชันจนถึงการเชื่อมต่อสำเร็จ</p>
-      </div>
-      <div class="hero-icon" aria-hidden="true">
-        <i class="bi bi-shield-lock"></i>
-      </div>
-    </section>
-
-    <!-- Quick Copy Config -->
-    <section class="config-card">
-      <div class="section-kicker">
-        <i class="bi bi-sliders"></i>
-        <span>ข้อมูลที่ใช้ในการตั้งค่า VPN (แตะเพื่อคัดลอกได้ทันที)</span>
-      </div>
-      <div class="config-grid">
-        <div class="config-item">
-          <div>
-            <div class="config-label">Connection Name</div>
-            <div class="config-value">GFCA</div>
-          </div>
-          <button type="button" class="btn-copy" data-copy="GFCA">
-            <i class="bi bi-clipboard"></i><span>คัดลอก</span>
-          </button>
-        </div>
-
-        <div class="config-item">
-          <div>
-            <div class="config-label">Server Address</div>
-            <div class="config-value">https://vpn.gfca.com:443</div>
-          </div>
-          <button type="button" class="btn-copy" data-copy="https://vpn.gfca.com:443">
-            <i class="bi bi-clipboard"></i><span>คัดลอก</span>
-          </button>
-        </div>
-
-        <div class="config-item">
-          <div>
-            <div class="config-label">Port</div>
-            <div class="config-value">443</div>
-          </div>
-          <button type="button" class="btn-copy" data-copy="443">
-            <i class="bi bi-clipboard"></i><span>คัดลอก</span>
-          </button>
-        </div>
-
-        <div class="config-item">
-          <div>
-            <div class="config-label">Username</div>
-            <div class="config-value" style="font-size: 0.88rem;">ชื่อ-นามสกุล ตัวพิมพ์ใหญ่ตัวแรก<br /><span style="color:#94a3b8;font-weight:500;">เช่น Kanate Hattakorn</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Step 1 -->
-    <article class="step-card">
-      <div class="step-header">
-        <span class="step-num">1</span>
-        <h2 class="step-title">ดาวน์โหลดและติดตั้งแอปพลิเคชัน FortiClient VPN</h2>
-      </div>
-      <p class="step-desc">
-        ค้นหาและติดตั้งแอปชื่อ <span class="pill">FortiClient VPN</span> (พัฒนาโดย <strong>Fortinet, Inc.</strong>) จาก App Store บน iPhone / iPad
-      </p>
-      <div class="store-box">
-        <div>
-          <div class="store-box-title"><i class="bi bi-apple"></i> iOS (iPhone / iPad) — App Store</div>
-          <div class="store-box-sub">เปิดแอป <strong>App Store</strong> → ค้นหาคำว่า <strong>FortiClient VPN</strong> → กด <strong>Get (รับ)</strong> เพื่อดาวน์โหลดและติดตั้ง</div>
-        </div>
-        <a href="https://apps.apple.com/app/forticlient-vpn/id1475674905" target="_blank" rel="noopener" class="btn-action btn-primary">
-          <i class="bi bi-box-arrow-up-right"></i>
-          <span>เปิดใน App Store</span>
-        </a>
-      </div>
-      <div class="note-box">
-        <strong><i class="bi bi-exclamation-triangle-fill"></i> หมายเหตุ:</strong> เมื่อเปิดแอปครั้งแรก หากระบบแจ้งเตือนขออนุญาตเพิ่มการตั้งค่า VPN (<em>"FortiClient VPN" Would Like to Add VPN Configurations</em>) ให้กด <strong>Allow (อนุญาต)</strong> และยืนยันด้วย Face ID / Touch ID หรือรหัสผ่านเครื่อง
-      </div>
-    </article>
-
-    <!-- Step 2 -->
-    <article class="step-card with-image">
-      <div>
-        <div class="step-header">
-          <span class="step-num">2</span>
-          <h2 class="step-title">เปิดแอปและเลือกตั้งค่าการเชื่อมต่อ</h2>
-        </div>
-        <p class="step-desc">
-          เมื่อเปิดแอปพลิเคชัน <strong>FortiClient VPN</strong> ขึ้นมา หน้าหลักจะแสดงสถานะเป็น <span class="pill neutral">Disconnected</span>
-        </p>
-        <ul class="step-list">
-          <li>ตรวจสอบว่าอยู่ที่แท็บ <strong>VPN</strong> ด้านล่างของหน้าจอ</li>
-          <li>แตะที่เมนู <span class="pill">Connection &gt; Select connection</span> เพื่อเข้าไปเพิ่มการตั้งค่า VPN ใหม่</li>
-        </ul>
-      </div>
-      <div class="phone-wrap">
-        <div class="phone-frame" data-zoom="images/1.jpg" data-caption="รูปที่ 1: แตะ Select connection">
-          <img src="images/1.jpg" alt="หน้าจอหลัก FortiClient VPN เลือก Select connection" loading="lazy" />
-        </div>
-        <div class="img-caption">รูปที่ 1: แตะ Select connection (แตะเพื่อขยาย)</div>
-      </div>
-    </article>
-
-    <!-- Step 3 -->
-    <article class="step-card with-image">
-      <div>
-        <div class="step-header">
-          <span class="step-num">3</span>
-          <h2 class="step-title">เพิ่มการตั้งค่า VPN ใหม่</h2>
-        </div>
-        <p class="step-desc">
-          ในหน้า <strong>Select VPN Connection</strong> จะมีตัวเลือกสำหรับเพิ่มโปรไฟล์ VPN
-        </p>
-        <ul class="step-list">
-          <li>แตะที่ปุ่มสีเขียว <span class="pill green">+ Add Configuration</span> เพื่อสร้างการตั้งค่า VPN ด้วยตนเอง</li>
-          <li><em>(ทางเลือก)</em> หากได้รับ QR Code จากฝ่าย IT สามารถเลือก <strong>Scan QR Code to add VPN</strong> ได้เช่นกัน</li>
-        </ul>
-      </div>
-      <div class="phone-wrap">
-        <div class="phone-frame" data-zoom="images/2.jpg" data-caption="รูปที่ 2: แตะ Add Configuration">
-          <img src="images/2.jpg" alt="หน้า Select VPN Connection กด Add Configuration" loading="lazy" />
-        </div>
-        <div class="img-caption">รูปที่ 2: แตะ Add Configuration (แตะเพื่อขยาย)</div>
-      </div>
-    </article>
-
-    <!-- Step 4 -->
-    <article class="step-card with-image">
-      <div>
-        <div class="step-header">
-          <span class="step-num">4</span>
-          <h2 class="step-title">กรอกข้อมูลการตั้งค่า VPN แล้วบันทึก</h2>
-        </div>
-        <p class="step-desc">
-          ในหน้า <strong>Add/Edit VPN</strong> ให้กรอกข้อมูลตามตารางด้านล่าง:
-        </p>
-        <table class="param-table">
-          <thead>
-            <tr>
-              <th>หัวข้อ (Field)</th>
-              <th>ค่าที่ต้องระบุ</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Secure Protocol</td>
-              <td>เลือกเป็น <strong>SSLVPN</strong></td>
-            </tr>
-            <tr>
-              <td>Name</td>
-              <td><span class="code-inline">GFCA</span></td>
-            </tr>
-            <tr>
-              <td>Server Address</td>
-              <td><span class="code-inline">https://vpn.gfca.com:443</span></td>
-            </tr>
-            <tr>
-              <td>SSO</td>
-              <td><strong>ปิด</strong> (ค่าเริ่มต้น)</td>
-            </tr>
-            <tr>
-              <td>Port</td>
-              <td><span class="code-inline">443</span></td>
-            </tr>
-            <tr>
-              <td>Use Certificate</td>
-              <td><strong>ปิด</strong> (ค่าเริ่มต้น)</td>
-            </tr>
-            <tr>
-              <td>Keep FQDN Resolution</td>
-              <td><strong>ปิด</strong> (ค่าเริ่มต้น)</td>
-            </tr>
-            <tr>
-              <td>Username</td>
-              <td>กรอกชื่อ-นามสกุล ตัวพิมพ์ใหญ่ตัวแรก<br />เช่น <strong>Kanate Hattakorn</strong></td>
-            </tr>
-          </tbody>
-        </table>
-        <ul class="step-list" style="margin-top: 0.75rem;">
-          <li>ตรวจสอบความถูกต้องของข้อมูลทั้งหมด จากนั้นแตะ <span class="pill">Save</span> ที่มุมขวาบน</li>
-        </ul>
-      </div>
-      <div class="phone-wrap">
-        <div class="phone-frame" data-zoom="images/3.jpg" data-caption="รูปที่ 3: กรอกข้อมูลแล้วกด Save">
-          <img src="images/3.jpg" alt="หน้า Add/Edit VPN กรอกข้อมูลการตั้งค่า" loading="lazy" />
-        </div>
-        <div class="img-caption">รูปที่ 3: กรอกข้อมูลแล้วกด Save (แตะเพื่อขยาย)</div>
-      </div>
-    </article>
-
-    <!-- Step 5 -->
-    <article class="step-card with-image">
-      <div>
-        <div class="step-header">
-          <span class="step-num">5</span>
-          <h2 class="step-title">เปิดสวิตช์ Connect เพื่อเริ่มเชื่อมต่อ</h2>
-        </div>
-        <p class="step-desc">
-          หลังจากกด Save แล้ว แอปจะกลับมาที่หน้าหลักของ VPN โดยแสดงชื่อการเชื่อมต่อที่เพิ่งสร้างไว้
-        </p>
-        <ul class="step-list">
-          <li>ตรวจสอบที่แถว <strong>Connection</strong> ว่าแสดงชื่อการเชื่อมต่อเป็น <span class="pill neutral">GFCA</span></li>
-          <li>เลื่อนสวิตช์ <span class="pill green">Connect</span> ไปทางขวาเพื่อเริ่มการเชื่อมต่อ VPN</li>
-        </ul>
-      </div>
-      <div class="phone-wrap">
-        <div class="phone-frame" data-zoom="images/5.jpg" data-caption="รูปที่ 4: เลื่อนเปิดสวิตช์ Connect">
-          <img src="images/5.jpg" alt="หน้าหลักแสดง Connection GFCA พร้อมกด Connect" loading="lazy" />
-        </div>
-        <div class="img-caption">รูปที่ 4: เลื่อนเปิดสวิตช์ Connect (แตะเพื่อขยาย)</div>
-      </div>
-    </article>
-
-    <!-- Step 6 -->
-    <article class="step-card with-image">
-      <div>
-        <div class="step-header">
-          <span class="step-num">6</span>
-          <h2 class="step-title">กรอก Username และ Password</h2>
-        </div>
-        <p class="step-desc">
-          ระบบจะแสดงหน้าต่าง <strong>Login</strong> เพื่อให้ยืนยันตัวตนก่อนเชื่อมต่อ
-        </p>
-        <ul class="step-list">
-          <li>ตรวจสอบ <strong>Username</strong> (ชื่อ-นามสกุล ขึ้นต้นตัวพิมพ์ใหญ่ เช่น <strong>Kanate Hattakorn</strong>)</li>
-          <li>กรอก <strong>Password</strong> ของบัญชี VPN ให้ถูกต้อง (ระวังตัวพิมพ์ใหญ่-เล็ก)</li>
-          <li>แตะปุ่ม <span class="pill">OK</span> เพื่อเข้าสู่ระบบและรอสักครู่ให้แอปทำการเชื่อมต่อ</li>
-        </ul>
-      </div>
-      <div class="phone-wrap">
-        <div class="phone-frame" data-zoom="images/6.jpg" data-caption="รูปที่ 5: กรอก Username / Password แล้วกด OK">
-          <img src="images/6.jpg" alt="หน้าต่าง Login กรอก Username และ Password" loading="lazy" />
-        </div>
-        <div class="img-caption">รูปที่ 5: กรอก Username / Password แล้วกด OK</div>
-      </div>
-    </article>
-
-    <!-- Step 7 -->
-    <article class="step-card with-image">
-      <div>
-        <div class="step-header">
-          <span class="step-num success">7</span>
-          <h2 class="step-title">ตรวจสอบสถานะการเชื่อมต่อสำเร็จ</h2>
-        </div>
-        <p class="step-desc">
-          เมื่อเชื่อมต่อสำเร็จ หน้าจอจะแสดงรายละเอียดการเชื่อมต่อดังนี้:
-        </p>
-        <ul class="step-list">
-          <li>สวิตช์ <strong>Connect</strong> เปลี่ยนเป็น <span class="pill green">สีเขียว (เปิด)</span></li>
-          <li>แถว <strong>Status</strong> แสดงคำว่า <span class="pill green">Connected</span> พร้อมไอคอนสีน้ำเงิน</li>
-          <li>แสดงหมายเลข IP ในแถว <strong>Address</strong> พร้อมชื่อบัญชี <strong>Account</strong> และระยะเวลาเชื่อมต่อ <strong>Connect Time</strong></li>
-          <li>สามารถใช้งานระบบภายในองค์กรได้ทันที</li>
-        </ul>
-      </div>
-      <div class="phone-wrap">
-        <div class="phone-frame" data-zoom="images/7.jpg" data-caption="รูปที่ 6: เชื่อมต่อ VPN สำเร็จ (Connected)">
-          <img src="images/7.jpg" alt="หน้าจอแสดงสถานะ Connected เชื่อมต่อสำเร็จ" loading="lazy" />
-        </div>
-        <div class="img-caption">รูปที่ 6: เชื่อมต่อ VPN สำเร็จ (แตะเพื่อขยาย)</div>
-      </div>
-    </article>
-
-    <!-- Additional Info -->
-    <section class="info-grid">
-      <div class="info-card success-card">
-        <h3><i class="bi bi-power"></i> วิธีตัดการเชื่อมต่อ (Disconnect)</h3>
-        <ul>
-          <li>เมื่อใช้งานระบบภายในเสร็จเรียบร้อยแล้ว ควรปิด VPN เพื่อประหยัดแบตเตอรี่และลดภาระเครือข่าย</li>
-          <li>เปิดแอป <strong>FortiClient VPN</strong> แล้วเลื่อนสวิตช์ <strong>Connect</strong> กลับไปทางซ้าย (ปิด)</li>
-          <li>รอจนแถว <strong>Status</strong> เปลี่ยนกลับเป็น <strong>Disconnected</strong></li>
-        </ul>
-      </div>
-
-      <div class="info-card">
-        <h3><i class="bi bi-wrench-adjustable"></i> การแก้ไขปัญหาเบื้องต้น</h3>
-        <ul>
-          <li><strong>เชื่อมต่อไม่ได้ / Login ไม่ผ่าน:</strong> ตรวจสอบ Username (ขึ้นต้นตัวพิมพ์ใหญ่) และ Password ว่าพิมพ์ถูกต้องหรือไม่</li>
-          <li><strong>ค้างที่หน้า Connecting:</strong> ตรวจสอบสัญญาณอินเทอร์เน็ต (Wi-Fi / 4G / 5G) รวมถึงค่า <strong>Server Address</strong> และ <strong>Port</strong> ในการตั้งค่า</li>
-          <li><strong>ยังพบปัญหา:</strong> แคปหน้าจอข้อความแจ้งเตือนและติดต่อฝ่าย IT เพื่อตรวจสอบเพิ่มเติม</li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    คู่มือการติดตั้งและตั้งค่า FortiClient VPN (iOS) • GFCA IT Support
-  </footer>
-
-  <!-- Lightbox Modal -->
-  <dialog class="lightbox" id="lightbox">
-    <div class="lightbox-inner">
-      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="ปิด">
-        <i class="bi bi-x-lg"></i>
-      </button>
-      <img id="lightbox-img" src="" alt="" />
-      <div class="lightbox-caption" id="lightbox-caption"></div>
-    </div>
-  </dialog>
-
-  <script>
-    // Copy buttons
-    document.querySelectorAll('.btn-copy').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const text = btn.getAttribute('data-copy');
-        try {
-          await navigator.clipboard.writeText(text);
-          const span = btn.querySelector('span');
-          const icon = btn.querySelector('i');
-          btn.classList.add('copied');
-          span.textContent = 'คัดลอกแล้ว';
-          icon.className = 'bi bi-check2';
-          setTimeout(() => {
-            btn.classList.remove('copied');
-            span.textContent = 'คัดลอก';
-            icon.className = 'bi bi-clipboard';
-          }, 1800);
-        } catch {
-          prompt('คัดลอกค่านี้:', text);
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือการติดตั้งและตั้งค่า FortiClient VPN (iOS) | GFCA IT</title>
+    <link rel="icon" href="../assets/images/IT_Logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --bg-base: #090d16;
+            --bg-surface: #111827;
+            --bg-elevated: #1e293b;
+            --border-subtle: rgba(148, 163, 184, 0.16);
+            --border-accent: rgba(16, 185, 129, 0.45);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-emerald: #10b981;
+            --accent-emerald-hover: #059669;
+            --accent-cyan: #06b6d4;
+            --accent-amber: #f59e0b;
+            --font-display: 'Chakra Petch', 'Sarabun', sans-serif;
+            --font-body: 'Sarabun', sans-serif;
         }
-      });
-    });
 
-    // Lightbox zoom
-    const dialog = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lightbox-img');
-    const lbCap = document.getElementById('lightbox-caption');
-    const lbClose = document.getElementById('lightbox-close');
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    document.querySelectorAll('.phone-frame[data-zoom]').forEach((el) => {
-      el.addEventListener('click', () => {
-        lbImg.src = el.getAttribute('data-zoom');
-        lbImg.alt = el.getAttribute('data-caption') || '';
-        lbCap.textContent = el.getAttribute('data-caption') || '';
-        dialog.showModal();
-      });
-    });
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-base);
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.12), transparent 40%),
+                radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.10), transparent 38%),
+                linear-gradient(180deg, #090d16 0%, #0d1322 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
 
-    lbClose.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) dialog.close();
-    });
-  </script>
+        /* Top Navigation Header */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            object-fit: contain;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .brand-text h1 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            line-height: 1.25;
+            color: #ffffff;
+        }
+
+        .brand-text span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.8rem;
+            color: var(--accent-emerald);
+            font-weight: 500;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Page & Zoom Controls */
+        .viewer-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--border-subtle);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.65rem;
+        }
+
+        .ctrl-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            width: 32px;
+            height: 32px;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+            font-size: 0.95rem;
+        }
+
+        .ctrl-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent-emerald);
+        }
+
+        .ctrl-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .zoom-label {
+            font-family: var(--font-display);
+            font-size: 0.82rem;
+            min-width: 48px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* Action Buttons */
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.5rem 0.9rem;
+            border-radius: 0.65rem;
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-action:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-action.btn-qr {
+            background: rgba(6, 182, 212, 0.14);
+            border-color: rgba(6, 182, 212, 0.4);
+            color: #67e8f9;
+        }
+
+        .btn-action.btn-qr:hover {
+            background: rgba(6, 182, 212, 0.24);
+        }
+
+        .btn-action.btn-primary {
+            background: linear-gradient(135deg, var(--accent-emerald) 0%, #059669 100%);
+            border-color: transparent;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+        }
+
+        .btn-action.btn-primary:hover {
+            filter: brightness(1.08);
+        }
+
+        /* Main Workspace */
+        .workspace {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem 1rem 3rem;
+            gap: 1.5rem;
+        }
+
+        .status-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            width: 100%;
+            max-width: 900px;
+            background: rgba(17, 24, 39, 0.75);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--accent-emerald);
+            border-radius: 0.75rem;
+            padding: 0.85rem 1.2rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .status-banner strong {
+            color: var(--text-primary);
+        }
+
+        .page-badge {
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.14);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            white-space: nowrap;
+        }
+
+        /* PDF Pages Container */
+        #pdf-viewer-container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.75rem;
+        }
+
+        .pdf-page-card {
+            position: relative;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+            max-width: 100%;
+        }
+
+        .pdf-page-card canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .page-number-pill {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(6px);
+            color: #f8fafc;
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            pointer-events: none;
+        }
+
+        /* Loading State */
+        .loading-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            gap: 1rem;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .spinner {
+            width: 42px;
+            height: 42px;
+            border: 3px solid rgba(16, 185, 129, 0.2);
+            border-top-color: var(--accent-emerald);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Fallback Iframe if PDF.js fails */
+        .fallback-iframe {
+            width: 100%;
+            max-width: 900px;
+            height: 82vh;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        /* QR Code Dialog Modal */
+        dialog#qr-dialog {
+            margin: auto;
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1.25rem;
+            padding: 0;
+            width: 92%;
+            max-width: 440px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+        }
+
+        dialog#qr-dialog::backdrop {
+            background: rgba(9, 13, 22, 0.78);
+            backdrop-filter: blur(6px);
+        }
+
+        .modal-inner {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.1rem;
+        }
+
+        .modal-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 0.85rem;
+        }
+
+        .modal-header h2 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffffff;
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.2rem;
+            line-height: 1;
+            border-radius: 0.4rem;
+        }
+
+        .close-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Printable QR Poster Card inside Modal */
+        .qr-poster-card {
+            background: #ffffff;
+            color: #0f172a;
+            padding: 1.5rem 1.25rem;
+            border-radius: 1rem;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: inset 0 0 0 1px #e2e8f0;
+        }
+
+        .qr-poster-card .poster-tag {
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #059669;
+            background: #ecfdf5;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        .qr-poster-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.3;
+        }
+
+        .qr-image-wrapper {
+            padding: 0.65rem;
+            background: #ffffff;
+            border: 2px dashed #cbd5e1;
+            border-radius: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-image-wrapper img {
+            width: 200px;
+            height: 200px;
+            display: block;
+        }
+
+        .qr-url-box {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--bg-base);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.6rem;
+            padding: 0.45rem 0.65rem;
+        }
+
+        .qr-url-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-family: monospace;
+            outline: none;
+            width: 100%;
+        }
+
+        .modal-footer-btns {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+        }
+
+        /* Print Mode: Print QR Poster Cleanly */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            dialog#qr-dialog,
+            dialog#qr-dialog .qr-poster-card,
+            dialog#qr-dialog .qr-poster-card * {
+                visibility: visible;
+            }
+            dialog#qr-dialog {
+                position: fixed;
+                inset: 0;
+                border: none;
+                box-shadow: none;
+                background: #ffffff;
+                max-width: 100%;
+                width: 100%;
+            }
+            dialog#qr-dialog .qr-poster-card {
+                border: 2px solid #0f172a;
+                max-width: 420px;
+                margin: 2rem auto;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .topbar {
+                padding: 0.65rem 0.9rem;
+            }
+            .brand-text h1 {
+                font-size: 0.95rem;
+            }
+            .btn-action span.label-text {
+                display: none;
+            }
+            .status-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+        <a href="../Index.html" class="brand" title="กลับหน้าหลัก IT Helpdesk">
+            <img src="../assets/images/IT_Logo.png" alt="IT Logo" class="brand-logo" onerror="this.style.display='none'">
+            <div class="brand-text">
+                <h1>Setup FortiClient VPN (iOS)</h1>
+                <span><i class="bi bi-shield-lock-fill"></i> คู่มือการติดตั้งและตั้งค่า VPN สำหรับ iPhone / iPad</span>
+            </div>
+        </a>
+
+        <div class="toolbar-actions">
+            <!-- Zoom Controls -->
+            <div class="viewer-controls" aria-label="เครื่องมือย่อขยายเอกสาร">
+                <button type="button" class="ctrl-btn" id="zoom-out-btn" title="ย่อขนาด">
+                    <i class="bi bi-dash-lg"></i>
+                </button>
+                <span class="zoom-label" id="zoom-level-text">100%</span>
+                <button type="button" class="ctrl-btn" id="zoom-in-btn" title="ขยายขนาด">
+                    <i class="bi bi-plus-lg"></i>
+                </button>
+            </div>
+
+            <!-- Download PDF -->
+            <a href="Setup_FortiClient_VPN_iOS.pdf" download="Setup_FortiClient_VPN_iOS.pdf" class="btn-action btn-primary">
+                <i class="bi bi-download"></i>
+                <span class="label-text">ดาวน์โหลด PDF</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="workspace">
+        <div class="status-banner">
+            <div>
+                <i class="bi bi-info-circle-fill" style="color: var(--accent-emerald); margin-right: 0.4rem;"></i>
+                <strong>คำแนะนำ:</strong> เลื่อนลงเพื่ออ่านขั้นตอนการดาวน์โหลดและตั้งค่า FortiClient VPN (iOS) ทั้ง 7 ขั้นตอน
+            </div>
+            <span class="page-badge" id="page-count-badge">กำลังโหลดเอกสาร...</span>
+        </div>
+
+        <!-- PDF Canvas Container -->
+        <div id="pdf-viewer-container">
+            <div class="loading-box" id="loading-indicator">
+                <div class="spinner"></div>
+                <p>กำลังเปิดเอกสาร PDF ออนไลน์...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- PDF.js from CDN for crisp multi-page mobile & desktop rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        const PDF_FILE_URL = 'Setup_FortiClient_VPN_iOS.pdf';
+
+        const viewerContainer = document.getElementById('pdf-viewer-container');
+        const loadingIndicator = document.getElementById('loading-indicator');
+        const pageCountBadge = document.getElementById('page-count-badge');
+        const zoomInBtn = document.getElementById('zoom-in-btn');
+        const zoomOutBtn = document.getElementById('zoom-out-btn');
+        const zoomLevelText = document.getElementById('zoom-level-text');
+
+        let pdfDoc = null;
+        let currentZoom = 1.0;
+        const BASE_MAX_WIDTH = 860;
+
+        function updateZoomUI() {
+            zoomLevelText.textContent = `${Math.round(currentZoom * 100)}%`;
+            const cards = viewerContainer.querySelectorAll('.pdf-page-card');
+            const targetWidth = Math.round(BASE_MAX_WIDTH * currentZoom);
+            viewerContainer.style.maxWidth = `${targetWidth}px`;
+            cards.forEach(card => {
+                card.style.width = '100%';
+            });
+            zoomOutBtn.disabled = currentZoom <= 0.6;
+            zoomInBtn.disabled = currentZoom >= 1.8;
+        }
+
+        zoomInBtn.addEventListener('click', () => {
+            if (currentZoom < 1.8) {
+                currentZoom = +(currentZoom + 0.2).toFixed(1);
+                updateZoomUI();
+            }
+        });
+
+        zoomOutBtn.addEventListener('click', () => {
+            if (currentZoom > 0.6) {
+                currentZoom = +(currentZoom - 0.2).toFixed(1);
+                updateZoomUI();
+            }
+        });
+
+        async function renderAllPages() {
+            if (typeof pdfjsLib === 'undefined') {
+                showFallbackViewer();
+                return;
+            }
+
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+            try {
+                const loadingTask = pdfjsLib.getDocument(PDF_FILE_URL);
+                pdfDoc = await loadingTask.promise;
+                const totalPages = pdfDoc.numPages;
+
+                pageCountBadge.textContent = `ทั้งหมด ${totalPages} หน้า`;
+                loadingIndicator.remove();
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+                    const page = await pdfDoc.getPage(pageNum);
+                    const unscaledViewport = page.getViewport({ scale: 1 });
+                    const renderScale = (BASE_MAX_WIDTH / unscaledViewport.width) * dpr;
+                    const viewport = page.getViewport({ scale: renderScale });
+
+                    const card = document.createElement('div');
+                    card.className = 'pdf-page-card';
+
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+
+                    const badge = document.createElement('span');
+                    badge.className = 'page-number-pill';
+                    badge.textContent = `หน้า ${pageNum} / ${totalPages}`;
+
+                    card.appendChild(canvas);
+                    card.appendChild(badge);
+                    viewerContainer.appendChild(card);
+
+                    await page.render({
+                        canvasContext: ctx,
+                        viewport: viewport
+                    }).promise;
+                }
+
+                updateZoomUI();
+            } catch (err) {
+                console.warn('PDF.js rendering fallback triggered:', err);
+                showFallbackViewer();
+            }
+        }
+
+        function showFallbackViewer() {
+            pageCountBadge.textContent = 'โหมดดูเอกสารมาตรฐาน';
+            viewerContainer.innerHTML = `
+                <iframe class="fallback-iframe" src="${PDF_FILE_URL}#toolbar=1&navpanes=0" title="Setup FortiClient VPN iOS PDF"></iframe>
+            `;
+        }
+
+        renderAllPages();
+    </script>
 </body>
+
 </html>
+
+
