@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>คู่มือการติดตั้งและตั้งค่า FortiClient VPN (iOS) | GFCA IT</title>
+    <title>คู่มือการติดตั้งและตั้งค่า FortiClient VPN (iOS / Android) | GFCA IT</title>
     <link rel="icon" href="../assets/images/IT_Logo.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -205,7 +205,94 @@
             flex-direction: column;
             align-items: center;
             padding: 1.5rem 1rem 3rem;
-            gap: 1.5rem;
+            gap: 1.25rem;
+        }
+
+        /* Platform Switcher Tabs (iOS / Android) */
+        .platform-switcher {
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1rem;
+            padding: 0.5rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .platform-tab {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            padding: 0.85rem 1rem;
+            border-radius: 0.75rem;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+
+        .platform-tab i {
+            font-size: 1.35rem;
+        }
+
+        .platform-tab .tab-sub {
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            font-weight: 500;
+            opacity: 0.85;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .platform-tab .tab-label {
+            text-align: left;
+            line-height: 1.2;
+        }
+
+        .platform-tab:hover {
+            background: rgba(30, 41, 59, 0.7);
+            color: var(--text-primary);
+        }
+
+        .platform-tab.active[data-platform="ios"] {
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.28), rgba(6, 182, 212, 0.18));
+            border-color: rgba(56, 189, 248, 0.55);
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(2, 132, 199, 0.25);
+        }
+
+        .platform-tab.active[data-platform="ios"] i {
+            color: #38bdf8;
+        }
+
+        .platform-tab.active[data-platform="android"] {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(5, 150, 105, 0.18));
+            border-color: rgba(52, 211, 153, 0.55);
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.25);
+        }
+
+        .platform-tab.active[data-platform="android"] i {
+            color: #34d399;
+        }
+
+        @media (max-width: 520px) {
+            .platform-tab {
+                padding: 0.7rem 0.65rem;
+                font-size: 0.92rem;
+                gap: 0.5rem;
+            }
+            .platform-tab .tab-sub {
+                display: none;
+            }
         }
 
         .status-banner {
@@ -510,8 +597,8 @@
         <a href="../Index.html" class="brand" title="กลับหน้าหลัก IT Helpdesk">
             <img src="../assets/images/IT_Logo.png" alt="IT Logo" class="brand-logo" onerror="this.style.display='none'">
             <div class="brand-text">
-                <h1>Setup FortiClient VPN (iOS)</h1>
-                <span><i class="bi bi-shield-lock-fill"></i> คู่มือการติดตั้งและตั้งค่า VPN สำหรับ iPhone / iPad</span>
+                <h1>Setup FortiClient VPN</h1>
+                <span><i class="bi bi-shield-lock-fill"></i> คู่มือการติดตั้งและตั้งค่า VPN (iOS / Android)</span>
             </div>
         </a>
 
@@ -528,7 +615,7 @@
             </div>
 
             <!-- Download PDF -->
-            <a href="Setup_FortiClient_VPN_iOS.pdf" download="Setup_FortiClient_VPN_iOS.pdf" class="btn-action btn-primary">
+            <a id="download-pdf-btn" href="Setup_FortiClient_VPN_iOS.pdf" download="Setup_FortiClient_VPN_iOS.pdf" class="btn-action btn-primary">
                 <i class="bi bi-download"></i>
                 <span class="label-text">ดาวน์โหลด PDF</span>
             </a>
@@ -537,10 +624,28 @@
 
     <!-- Main Content Area -->
     <main class="workspace">
+        <!-- Platform Selector Bar -->
+        <div class="platform-switcher" role="tablist" aria-label="เลือกระบบปฏิบัติการ">
+            <button type="button" class="platform-tab active" role="tab" aria-selected="true" data-platform="ios">
+                <i class="bi bi-apple"></i>
+                <span class="tab-label">
+                    iOS
+                    <span class="tab-sub">iPhone / iPad</span>
+                </span>
+            </button>
+            <button type="button" class="platform-tab" role="tab" aria-selected="false" data-platform="android">
+                <i class="bi bi-android2"></i>
+                <span class="tab-label">
+                    Android
+                    <span class="tab-sub">Samsung / อื่นๆ</span>
+                </span>
+            </button>
+        </div>
+
         <div class="status-banner">
-            <div>
+            <div id="status-banner-text">
                 <i class="bi bi-info-circle-fill" style="color: var(--accent-emerald); margin-right: 0.4rem;"></i>
-                <strong>คำแนะนำ:</strong> เลื่อนลงเพื่ออ่านขั้นตอนการดาวน์โหลดและตั้งค่า FortiClient VPN (iOS) ทั้ง 7 ขั้นตอน
+                <strong>คำแนะนำ:</strong> เลื่อนลงเพื่ออ่านขั้นตอนการดาวน์โหลดและตั้งค่า FortiClient VPN สำหรับ iOS ทั้ง 7 ขั้นตอน
             </div>
             <span class="page-badge" id="page-count-badge">กำลังโหลดเอกสาร...</span>
         </div>
@@ -557,17 +662,33 @@
     <!-- PDF.js from CDN for crisp multi-page mobile & desktop rendering -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script>
-        const PDF_FILE_URL = 'Setup_FortiClient_VPN_iOS.pdf';
+        const GUIDES = {
+            ios: {
+                url: 'Setup_FortiClient_VPN_iOS.pdf',
+                filename: 'Setup_FortiClient_VPN_iOS.pdf',
+                title: 'Setup FortiClient VPN iOS PDF',
+                banner: 'เลื่อนลงเพื่ออ่านขั้นตอนการดาวน์โหลดและตั้งค่า FortiClient VPN สำหรับ <strong>iOS (iPhone / iPad)</strong> ทั้ง 7 ขั้นตอน'
+            },
+            android: {
+                url: 'Setup_FortiClient_VPN_Android.pdf',
+                filename: 'Setup_FortiClient_VPN_Android.pdf',
+                title: 'Setup FortiClient VPN Android PDF',
+                banner: 'เลื่อนลงเพื่ออ่านขั้นตอนการดาวน์โหลดและตั้งค่า FortiClient VPN สำหรับ <strong>Android</strong> ทั้ง 8 ขั้นตอน'
+            }
+        };
 
         const viewerContainer = document.getElementById('pdf-viewer-container');
-        const loadingIndicator = document.getElementById('loading-indicator');
         const pageCountBadge = document.getElementById('page-count-badge');
+        const statusBannerText = document.getElementById('status-banner-text');
+        const downloadBtn = document.getElementById('download-pdf-btn');
         const zoomInBtn = document.getElementById('zoom-in-btn');
         const zoomOutBtn = document.getElementById('zoom-out-btn');
         const zoomLevelText = document.getElementById('zoom-level-text');
+        const platformTabs = document.querySelectorAll('.platform-tab');
 
-        let pdfDoc = null;
+        let currentPlatform = 'ios';
         let currentZoom = 1.0;
+        let renderSeq = 0;
         const BASE_MAX_WIDTH = 860;
 
         function updateZoomUI() {
@@ -596,26 +717,61 @@
             }
         });
 
-        async function renderAllPages() {
+        function setPlatformUI(platform) {
+            currentPlatform = platform;
+            const cfg = GUIDES[platform];
+
+            platformTabs.forEach(tab => {
+                const isActive = tab.dataset.platform === platform;
+                tab.classList.toggle('active', isActive);
+                tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+
+            downloadBtn.href = cfg.url;
+            downloadBtn.setAttribute('download', cfg.filename);
+            statusBannerText.innerHTML = `<i class="bi bi-info-circle-fill" style="color: var(--accent-emerald); margin-right: 0.4rem;"></i><strong>คำแนะนำ:</strong> ${cfg.banner}`;
+
+            if (history.replaceState) {
+                history.replaceState(null, '', `#${platform}`);
+            }
+        }
+
+        async function renderAllPages(platform) {
+            const mySeq = ++renderSeq;
+            const cfg = GUIDES[platform];
+
+            pageCountBadge.textContent = 'กำลังโหลดเอกสาร...';
+            viewerContainer.innerHTML = `
+                <div class="loading-box">
+                    <div class="spinner"></div>
+                    <p>กำลังเปิดเอกสาร PDF (${platform === 'ios' ? 'iOS' : 'Android'})...</p>
+                </div>
+            `;
+
             if (typeof pdfjsLib === 'undefined') {
-                showFallbackViewer();
+                showFallbackViewer(cfg);
                 return;
             }
 
             pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
             try {
-                const loadingTask = pdfjsLib.getDocument(PDF_FILE_URL);
-                pdfDoc = await loadingTask.promise;
-                const totalPages = pdfDoc.numPages;
+                const loadingTask = pdfjsLib.getDocument(cfg.url);
+                const pdfDoc = await loadingTask.promise;
+                if (mySeq !== renderSeq) return;
 
+                const totalPages = pdfDoc.numPages;
                 pageCountBadge.textContent = `ทั้งหมด ${totalPages} หน้า`;
-                loadingIndicator.remove();
+                viewerContainer.innerHTML = '';
 
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
                 for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+                    if (mySeq !== renderSeq) return;
+
                     const page = await pdfDoc.getPage(pageNum);
+                    if (mySeq !== renderSeq) return;
+
                     const unscaledViewport = page.getViewport({ scale: 1 });
                     const renderScale = (BASE_MAX_WIDTH / unscaledViewport.width) * dpr;
                     const viewport = page.getViewport({ scale: renderScale });
@@ -642,21 +798,44 @@
                     }).promise;
                 }
 
-                updateZoomUI();
+                if (mySeq === renderSeq) {
+                    updateZoomUI();
+                }
             } catch (err) {
+                if (mySeq !== renderSeq) return;
                 console.warn('PDF.js rendering fallback triggered:', err);
-                showFallbackViewer();
+                showFallbackViewer(cfg);
             }
         }
 
-        function showFallbackViewer() {
+        function showFallbackViewer(cfg) {
             pageCountBadge.textContent = 'โหมดดูเอกสารมาตรฐาน';
             viewerContainer.innerHTML = `
-                <iframe class="fallback-iframe" src="${PDF_FILE_URL}#toolbar=1&navpanes=0" title="Setup FortiClient VPN iOS PDF"></iframe>
+                <iframe class="fallback-iframe" src="${cfg.url}#toolbar=1&navpanes=0" title="${cfg.title}"></iframe>
             `;
         }
 
-        renderAllPages();
+        function selectPlatform(platform) {
+            if (!GUIDES[platform]) platform = 'ios';
+            setPlatformUI(platform);
+            renderAllPages(platform);
+        }
+
+        platformTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                if (tab.dataset.platform !== currentPlatform) {
+                    selectPlatform(tab.dataset.platform);
+                }
+            });
+        });
+
+        // Initial platform: respect URL hash (#ios / #android), otherwise auto-detect Android
+        const hashPlatform = window.location.hash.replace('#', '').toLowerCase();
+        const initialPlatform = GUIDES[hashPlatform]
+            ? hashPlatform
+            : (/android/i.test(navigator.userAgent) ? 'android' : 'ios');
+
+        selectPlatform(initialPlatform);
     </script>
 </body>
 
